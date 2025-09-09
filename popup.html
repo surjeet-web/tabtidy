@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabTidy - AI-Powered Tab Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <h1>TabTidy</h1>
+    <i class="material-icons" id="settingsBtn">settings</i>
+  </div>
+
+  <div class="content">
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-value" id="totalTabs">0</div>
+        <div class="stat-label">Open Tabs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="archivedTabs">0</div>
+        <div class="stat-label">Saved Tabs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="categoriesCount">0</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="foldersCount">0</div>
+        <div class="stat-label">Folders</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Tabs by Category</h2>
+    <div class="category-list" id="categoryList">
+      <div class="loading">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn" id="saveAllTabsBtn">
+        <i class="material-icons">save_all</i>
+        Save All Tabs
+      </button>
+      <button class="btn" id="categorizeAllBtn">
+        <i class="material-icons">category</i>
+        Categorize All Tabs
+      </button>
+      <button class="btn btn-secondary" id="archiveOldBtn">
+        <i class="material-icons">archive</i>
+        Archive Old Tabs
+      </button>
+      <button class="btn btn-secondary" id="viewDashboardBtn">
+        <i class="material-icons">dashboard</i>
+        View Dashboard
+      </button>
+      <button class="btn btn-accent" id="upgradeBtn">
+        <i class="material-icons">star</i>
+        Upgrade to Premium
+        <span class="premium-badge">NEW</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a href="#" class="footer-link" id="helpLink">
+        <i class="material-icons" style="font-size: 14px;">help_outline</i>
+        Help
+      </a>
+      <a href="#" class="footer-link" id="feedbackLink">
+        <i class="material-icons" style="font-size: 14px;">feedback</i>
+        Feedback
+      </a>
+    </div>
+    <div class="version">v1.0.0</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Save All Tabs Modal -->
+  <div class="modal" id="saveAllTabsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Save All Tabs</h3>
+        <button class="modal-close" id="closeSaveAllModalBtn">
+          <i class="material-icons">close</i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>All your open tabs will be saved to a new folder. You can customize the folder name below.</p>
+        <div class="form-group">
+          <label class="form-label" for="folderNameInput">Folder Name</label>
+          <input type="text" class="input-field" id="folderNameInput" placeholder="Saved Tabs - Today">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelSaveAllBtn">Cancel</button>
+        <button class="btn" id="confirmSaveAllBtn">Save All Tabs</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
